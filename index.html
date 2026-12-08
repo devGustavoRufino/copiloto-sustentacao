@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7nslLrdKpsnkogNkVR0S1Cdp2KJWQpeGSHH91fpYjBM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js; connect-src https://kekeshhqhgxdtlnaxruv.supabase.co wss://kekeshhqhgxdtlnaxruv.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; media-src data: blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QvojOJs+/xGF4+Vuy8AntIqyNPXN5e+7L9wkg5uVZmk=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js; connect-src https://kekeshhqhgxdtlnaxruv.supabase.co wss://kekeshhqhgxdtlnaxruv.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; media-src data: blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive"><!-- link não divulgado: buscadores não indexam -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -2557,7 +2557,38 @@ html[data-modo="claro"] .r6-cal-ovl .day .pl{background:#0238F2;color:#fff;box-s
 .diag-l li>span{font-size:11.5px;color:var(--tx-3)}.diag-l li b{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}.diag-l li small{font-size:12px;color:var(--tx-3);overflow-wrap:anywhere}
 .diag-f{display:flex;align-items:center;gap:10px;margin-top:4px}
 html[data-modo="claro"] .diag-l li{background:#F6F8FF;box-shadow:inset 0 0 0 1px rgba(16,24,64,.08)}
-html[data-modo="claro"] .diag-rec{background:#FFF6E3;box-shadow:inset 0 0 0 1px #F3C977}</style>
+html[data-modo="claro"] .diag-rec{background:#FFF6E3;box-shadow:inset 0 0 0 1px #F3C977}/* ================= 07/12/2026 · Celular: nada por cima de nada ================= */
+.menu .so-cel{display:none}
+
+@media (max-width:760px){
+  /* rodapé deixa de ser fixo: fica no fim da página, em vez de cobrir botões ao rolar */
+  .selo{position:static;height:auto;min-height:26px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .wrap{padding-bottom:20px}
+  /* a equipe em uso continua no topo (só o ícone em telas estreitas) */
+  .eq-wrap{display:block}
+}
+
+@media (max-width:560px){
+  /* o logo nunca é espremido: quem cede espaço são os botões da direita */
+  .top .brand{flex:0 0 auto}
+  .top .right{flex:1 1 auto;min-width:0;justify-content:flex-end}
+  .top .right>.icon-btn[data-fid="hd-busca"],.top .right>.r3-modo,.top .right>.icon-btn[data-fid="hd-agents"]{display:none}
+  .menu .so-cel{display:contents}
+  .dianav{flex:0 1 auto;min-width:0}
+  .dianav .today{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .eq-wrap{min-width:0;flex:0 1 auto}
+  .eq-chip{max-width:120px}
+  /* destaque: o texto de cima não corre por baixo do X de vidro */
+  .hx-x{width:90px;height:110px;top:4px}
+  .hx-eyebrow{padding-right:104px}
+  .hx h1,.hx-state{padding-right:92px}
+}
+
+@media (max-width:480px){
+  .eq-chip .eq-chip-t,.eq-chip .eq-chip-s{display:none}
+  .eq-chip{max-width:none;padding:0 10px}
+}
+</style>
 </head>
 <body data-m="1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="hero-refract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence id="hero-turb" type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="4" result="noise"/><feDisplacementMap id="hero-disp" in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="glass-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="1" seed="9" result="n"/><feGaussianBlur in="n" stdDeviation="2.5" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -2596,8 +2627,8 @@ const LOGO_EDX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARAAAACYCAYAAAAs
    Fica logo depois das constantes, para pegar erros desde o carregamento.
    Guarda as últimas 30 ocorrências neste navegador (só mensagem, local e tela; nenhum dado do usuário),
    avisa no máximo uma vez por minuto e aponta o arquivo de src de onde o erro veio. */
-const MONTAGEM = '33c51cdb4b5f7e0e';
-const PARTES = [[2578,"js/00-inicio-e-constantes.js"],[2595,"js/00b-diagnostico.js"],[2660,"js/01-utilitarios.js"],[2683,"js/02-icones.js"],[2722,"js/03-dados-ficticios.js"],[2959,"js/04-estado-e-avisos.js"],[3073,"js/05-cabecalho.js"],[3136,"js/06-calendario.js"],[3274,"js/07-quadro.js"],[3374,"js/08-retrospectiva.js"],[3510,"js/09-quadro-de-fluxo.js"],[3588,"js/10-mascaras.js"],[3607,"js/11-anotacoes.js"],[3764,"js/12-nuvem-conta-e-equipe.js"],[4085,"js/13-nuvem-plano.js"],[4239,"js/14-nuvem-anotacoes-e-agentes.js"],[4377,"js/15-claude-de-cada-pessoa.js"],[4558,"js/16-portal-clientes-horario.js"],[4649,"js/17-viajar-entre-dias.js"],[4712,"js/18-sumula-fundo-prompts.js"],[4830,"js/19-pecas-claude-design.js"],[5101,"js/20-cores-dos-tipos.js"],[5290,"js/21-metricas-e-relatorio.js"],[5759,"js/22-rodada3-a.js"],[5868,"js/23-rodada3-b.js"],[6285,"js/24-rodada4.js"],[6438,"js/25-calendario-central.js"],[6489,"js/26-diario-automatico.js"],[6535,"js/27-malha-de-operacoes.js"],[6803,"js/28-tela-abrir-o-dia.js"],[6867,"js/29-tela-trabalhar.js"],[6934,"js/30-tela-fechar-o-dia.js"],[7082,"js/31-render-e-cronometro.js"],[7128,"js/32-janelas-kit-portal.js"],[7372,"js/33-premissas-tutorial-plano-agentes.js"],[7515,"js/34-acoes.js"],[7849,"js/35-confete-e-fundo.js"],[7901,"js/36-meus-dados.js"]];   // [linha inicial no .html, arquivo em src], preenchido pela montagem
+const MONTAGEM = 'cd7e4153d5b4f399';
+const PARTES = [[2609,"js/00-inicio-e-constantes.js"],[2626,"js/00b-diagnostico.js"],[2691,"js/01-utilitarios.js"],[2714,"js/02-icones.js"],[2753,"js/03-dados-ficticios.js"],[2990,"js/04-estado-e-avisos.js"],[3104,"js/05-cabecalho.js"],[3173,"js/06-calendario.js"],[3311,"js/07-quadro.js"],[3411,"js/08-retrospectiva.js"],[3547,"js/09-quadro-de-fluxo.js"],[3625,"js/10-mascaras.js"],[3644,"js/11-anotacoes.js"],[3801,"js/12-nuvem-conta-e-equipe.js"],[4122,"js/13-nuvem-plano.js"],[4276,"js/14-nuvem-anotacoes-e-agentes.js"],[4414,"js/15-claude-de-cada-pessoa.js"],[4595,"js/16-portal-clientes-horario.js"],[4686,"js/17-viajar-entre-dias.js"],[4749,"js/18-sumula-fundo-prompts.js"],[4867,"js/19-pecas-claude-design.js"],[5138,"js/20-cores-dos-tipos.js"],[5327,"js/21-metricas-e-relatorio.js"],[5796,"js/22-rodada3-a.js"],[5905,"js/23-rodada3-b.js"],[6322,"js/24-rodada4.js"],[6475,"js/25-calendario-central.js"],[6526,"js/26-diario-automatico.js"],[6572,"js/27-malha-de-operacoes.js"],[6840,"js/28-tela-abrir-o-dia.js"],[6904,"js/29-tela-trabalhar.js"],[6971,"js/30-tela-fechar-o-dia.js"],[7119,"js/31-render-e-cronometro.js"],[7165,"js/32-janelas-kit-portal.js"],[7409,"js/33-premissas-tutorial-plano-agentes.js"],[7552,"js/34-acoes.js"],[7889,"js/35-confete-e-fundo.js"],[7941,"js/36-meus-dados.js"]];   // [linha inicial no .html, arquivo em src], preenchido pela montagem
 const DIAG = { erros: [], max: 30, ultimoAviso: 0, chave: 'copiloto-beta:v1:erros' };
 try { const g = JSON.parse(localStorage.getItem(DIAG.chave) || '[]'); if (Array.isArray(g)) DIAG.erros = g.slice(-DIAG.max); } catch (e) { /* sem armazenamento ou lixo: começa vazio */ }
 /** linha do .html montado → "js/arquivo.js:linha" */
@@ -3119,6 +3150,12 @@ function headerHTML() {
     <div class="menu-wrap">
       <button class="icon-btn" data-act="menu" data-m="demo" data-fid="gear" aria-haspopup="true" aria-expanded="${S.menu === 'demo'}" aria-label="Preferências">${ic('gear')}</button>
       ${S.menu === 'demo' ? `<div class="menu" role="menu"><h3>Preferências</h3>
+        <div class="so-cel"><!-- no celular, estes três saem do topo e ficam aqui -->
+          <button role="menuitem" data-act="ckMenu" data-fid="mn-busca">${R3_IC.busca}<span class="grow">Buscar e comandos</span></button>
+          <button role="menuitem" data-act="modoMenu" data-fid="mn-modo">${MODO === 'claro' ? R3_LUA : R3_SOL}<span class="grow">${MODO === 'claro' ? 'Mudar para o modo escuro' : 'Mudar para o modo claro'}</span></button>
+          <button role="menuitem" data-act="agentsMenu" data-fid="mn-agents">${ic('bot')}<span class="grow">Agentes e skills</span></button>
+          <hr>
+        </div>
         ${sw('tAnim', S.noAnim, 'Sem animação')}
         <button role="menuitem" data-act="cores" data-fid="mn-cores">${ic('grid')}<span class="grow">Cores dos tipos</span></button>
         <h3>Fundo da tela</h3><div class="fundos" role="group" aria-label="Fundo da tela">${FUNDOS.map(([v, l]) => `<button data-act="fundo" data-v="${v}" data-fid="fd-${v}" aria-pressed="${FUNDO === v}">${l}</button>`).join('')}</div>
@@ -7630,6 +7667,9 @@ const ACT = {
   heroModo: t => { S.menu = null; heroModo(t.dataset.v); },
   r5Reorg: () => r5Reorganiza(),
   ck: () => ckAbre(),
+  ckMenu: () => { S.menu = null; render(); ckAbre(); },
+  modoMenu: t => { const r = t.getBoundingClientRect(); S.menu = null; trocaModo({ getBoundingClientRect: () => r }); },
+  agentsMenu: () => { S.menu = null; render(); openAgents(); },
   r3Sla: () => r3SlaPermissao(),
   r3Int: t => r3IntAbre(t),
   r3IntMot: t => r3IntRegistra(t),
